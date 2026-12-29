@@ -1,0 +1,35 @@
+# macOS & OS files
+.DS_Store
+Thumbs.db
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local-only private data (real worksheets, photos, PII)
+data/local/*
+!data/local/.gitkeep
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node / Web
+node_modules/
+dist/
+build/
+.vite/
+.next/
+coverage/
+
+# IDE & logs
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
