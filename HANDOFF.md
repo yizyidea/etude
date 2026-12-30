@@ -1,24 +1,24 @@
 # Handoff
 
-- Updated 2026-12-30 03:50 UTC by Codex (GPT-6)
+- Updated 2026-12-30 04:00 UTC by Codex (GPT-6)
 - Branch `codex/phase-0-planning`
 
 ## Goal
-Review the proposed tutor architecture and first runnable slice.
+Hand off the [independent Phase 0 architecture review](docs/reviews/phase-0-review-brief.md) to Antigravity (AGY).
 
 ## Progress
-- Read Egg-001 research and recounted 009 records offline. Agreement was 207/208 verifiable automatic grades. Nine of eleven ambiguous references received grades.
-- Added the system diagram in docs/ARCHITECTURE.md and learning loop in docs/product-vision.md. Single agent, multiple workflows and shared tools remain proposed.
-- Documentation checks only. No application suite, dependencies, live calls or deployment.
+- Design baseline is `a6e5479`. The review brief is ready. No AGY findings yet.
+- Key questions are whether a top-level agent is needed, how to provide multi-model access and whether Learn or Grade should come first.
 
 ## Locked decisions
-- Etude remains independent. Egg Hunt is read-only. Keep private data local.
-- Etude is an AI Music Theory Tutor with three core capabilities — Learn, Grade and Practice (decision 005). Exercise generation belongs to Practice.
+- Etude is an AI Music Theory Tutor. Learn, Grade and Practice are the three core capabilities.
+- Keep Egg Hunt read-only and private data local. Preserve independent grading evidence, six outcomes and multi-provider support.
 
 ## Uncommitted work and blockers
-- Phase 0 documentation is included in this branch. No outstanding documentation edits.
-- Implementation awaits owner approval. No stack, provider, price ceiling or private pilot approved.
+- Handoff scope covers only this snapshot and the review brief. No implementation approved.
+- Stack, orchestration, live providers and pilot sequence remain open.
 
 ## Next steps
-1. Confirm the orchestration design and first milestone with the owner. ADR 004 proposes a grading pilot.
-2. After approval, build the offline CLI slice and add reproducible setup, test and lint commands.
+1. AGY should follow the brief and create `agy/phase-0-review` from the brief commit, assessing the design at `a6e5479`.
+2. AGY should commit and push only `docs/reviews/phase-0-architecture-review-agy.md` and the updated handoff on the review branch.
+3. Codex should respond to each finding for owner review before changing the design.
