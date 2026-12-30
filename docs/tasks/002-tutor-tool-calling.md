@@ -2,10 +2,17 @@
 
 **Goal.** Demonstrate a real, bounded teaching conversation in which a model requests a verified interval measurement, uses the returned facts and understands a follow-up. Keep all standard checks offline. This is a developer example for the future Web Playground.
 
+## Current assignment · Offline development only
+
+**Live tests are on hold until the owner explicitly confirms that API credits have arrived.** This applies to development, CI and review, including model discovery, credential checks, balance queries, probes and test calls. Do not call a live model through another provider or a signed-in Codex CLI. A date, an available key, a configured live flag or a model choice cannot lift the hold.
+
+- **Stage A · Now.** Implement the full gateway, agent, host and OpenAI adapter. Exercise the adapter with injected fake transport and synthetic request/response fixtures, including failures. Run the multi-turn demo offline. Test that even a configured credential and live-mode request cannot dispatch while the hold is active. Use dummy credentials in such tests. Do not request an API key for this stage.
+- **Stage B · Later.** Only after explicit owner confirmation of credit receipt, apply the [live test controls](#live-test-controls), including separate model confirmation and explicit opt-in. Do not schedule an automatic test. Keep the original caps even when credits pay for usage.
+
 ## Start and scope
 
 1. Read [HANDOFF.md](../../HANDOFF.md) first, then [AGENTS.md](../../AGENTS.md). Check Git status, branch and history. Use a separate worktree if another session is editing. Preserve unrelated changes.
-2. The verified code baseline is [main at c56d13b](https://github.com/yizyidea/etude/commit/c56d13b59798ac466d506ece5f093894cfd30540). Branch from the **planning commit containing this brief** on `origin/codex/phase-1-task-002-planning` so the handoff and ADR travel with the code. Use `codex/phase-1-task-002`. If already on that branch, resume it. Record the full starting SHA for review before editing.
+2. The verified code baseline is [main at c56d13b](https://github.com/yizyidea/etude/commit/c56d13b59798ac466d506ece5f093894cfd30540). Branch from the **updated planning commit containing the offline-only assignment** on `origin/codex/phase-1-task-002-planning` so the handoff and ADR travel with the code. Use `codex/phase-1-task-002`. If already on that branch, resume it. Record the full starting SHA for review before editing.
 3. Read [ADR 015](../decisions/015-task-002.md), [ADR 006](../decisions/006-conversational-tutor.md), [architecture](../ARCHITECTURE.md), [gateway design](../llm-providers.md), [teaching defaults](../product-vision.md#teaching-behavior) and [Task 001 acceptance](../reviews/task-001-acceptance.md). Reproduce the [offline baseline](../../README.md#phase-1-development).
 
 **Already approved.** One Tutor Agent, OpenAI as the first live API provider, two offline adapters, synthetic text only and the spending limits in ADR 015. Do not reopen the Task 001 stack or replace its interval math.
@@ -36,7 +43,7 @@ Record actual tool requests, validated results and final responses for evaluatio
 
 ## Live test controls
 
-**Local only, paid OpenAI API, explicit opt-in.** Use a locally supplied API key. Never ask the owner to paste it into chat. Do not rely on a Codex login. No real homework, personal data, production conversations or archival samples. Limit live inputs to the approved synthetic scenarios. No other providers, remote tools or fallback routes.
+**Stage B only. Live API access is currently paused.** Once the owner confirms receipt of API credits, run only explicitly enabled local OpenAI tests. Use a locally supplied API key. Never ask the owner to paste it into chat. Do not rely on a Codex login. No real homework, personal data, production conversations or archival samples. Limit live inputs to the approved synthetic scenarios. No other providers, remote tools or fallback routes.
 
 1. Check model confirmation, current official pricing, supported limits and the remaining allowance before dispatch. Record pricing source and date. Include instructions, schemas, history, tool outputs and all billable output in the bound. Assume no cache discounts. Reject unknown or unbounded cost.
 2. Cap the **entire test run at USD 0.50**, including every turn. Cap **all Task 002 runs together at USD 5.00**, including retries, aborted tests, development and review. These are ceilings, not spending targets. Disable hidden retries. Reserve a conservative upper bound before every call. Stop before either limit would be exceeded.
@@ -61,6 +68,10 @@ Record actual tool requests, validated results and final responses for evaluatio
 | AC-12 | Retain all 51 Task 001 tests. Pass new tests, Ruff lint and format, strict mypy, the original example and diff checks |
 | AC-13 | Run the synthetic multi-turn script with the confirmed real model. Compare each factual claim with the verified result and report observed failures, usage and spend |
 
+### Offline handoff
+
+Report evidence for AC-01, AC-02 and AC-04 through AC-12 using offline fixtures. Label simulated results clearly. Mark **AC-03 and AC-13 NOT VERIFIED** pending credit confirmation. Show zero live requests and zero API spend for Stage A. Hand off the offline implementation for review without waiting for credits. Keep the task open until live evidence is verified against the final implementation.
+
 ## Delivery and review
 
 Use small commits. Update setup and execution instructions in README and AGENTS when commands change. Keep non-secret examples in the repository. Run the following after setup, plus the new offline demo. Document the separate paid command without credentials.
@@ -74,6 +85,6 @@ uv run --offline --frozen python -m etude.examples.interval
 git diff --check
 ```
 
-Review the full task diff. Update HANDOFF.md. Report in Chinese with base/head SHAs, setup and demo commands, test counts, AC-01 through AC-13 evidence, live-call totals, remaining budget and open risks. Keep review offline by default. Additional live checks require the same shared allowance. Only publish the development branch under owner authorization. Do not merge.
+Review the full task diff. Update HANDOFF.md. Report in Chinese with base/head SHAs, setup and demo commands, test counts, AC-01 through AC-13 evidence, live-call totals, remaining budget and open risks. Keep review offline during Stage A. Any later live checks count against the same shared allowance. Only publish the development branch under owner authorization. Do not merge.
 
 **Out of scope.** No Web Playground implementation, notation renderer, second topic, second live vendor, automatic fallback, photo pipeline, persistence of learner history, deployment or CR-003 rubric change. The [roadmap](../roadmap.md) retains those later product decisions and milestones.
