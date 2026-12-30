@@ -4,6 +4,10 @@
 
 [ADR 006](decisions/006-conversational-tutor.md) establishes the [system architecture](ARCHITECTURE.md#system-architecture). Students can enter through dialogue, change topics, ask follow-ups, request exercises and submit answers without switching modes. Learn, Grade and Practice also remain independently callable.
 
+### First development task
+
+[Task 001 · Bootstrap and shared theory facts](tasks/001-bootstrap-and-shared-facts.md) proposes a reproducible development environment and one offline interval example across Learn, Practice and Grade. The example verifies shared calculations and answer handling. It leaves real dialogue, notation rendering and additional topics for subsequent Phase 1 tasks.
+
 ### Parallel delivery
 
 Build both tracks against the same theory operations, exercise revisions and feedback contracts. Integrate at each milestone. The milestones below are a proposed breakdown.

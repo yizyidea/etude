@@ -1,30 +1,26 @@
 # Handoff
 
-- Updated 2026-12-30 04:52:23 UTC by Codex (GPT-6)
-- Branch `codex/phase-0-review-response`
+- Updated 2026-12-30 04:57 UTC by Codex (GPT-6), Architecture & Planning
+- Branch `codex/phase-1-planning` based on `b267656`
 
 ## Goal
-Prepare the [Phase 1 conversational tutor](docs/roadmap.md) for implementation planning.
+Start [Phase 1 Task 001](docs/tasks/001-bootstrap-and-shared-facts.md) in a fresh Coding Session on `codex/phase-1-task-001` from this planning commit.
 
 ## Progress
-- [ADR 006](docs/decisions/006-conversational-tutor.md) records the owner decision. The system diagram and [AGY response](docs/reviews/phase-0-review-response-codex.md) reflect it.
-- Real multi-turn evaluation and offline workflow tests are separate release checks.
+- Task brief defines setup, a shared music21 operation, offline Learn/Practice/Grade examples, acceptance cases and review handoff.
+- Architecture & Planning coordinates decisions. Coding owns implementation and verification. Use a separate session for independent review.
 
 ## Locked decisions
-- Decisions 010–013 cover [teaching defaults](docs/product-vision.md#teaching-behavior), real LLM dialogue, a lightweight Web Playground and parallel teaching and grading milestones. [Long-term questions](docs/product-vision.md#long-term-questions) are deferred.
-- A single natural-language conversation covers Learn, Grade and Practice without mode selection (decision 009).
-- Use general Western music theory across all three capabilities, independent of any textbook or exam syllabus (decision 008).
-- Students are the primary users. Parents and teachers support them through the same core engine (decision 007).
-- One Tutor Agent handles free conversation, follow-ups and tool or workflow selection from Phase 1.
-- Learn, Grade and Practice remain independently callable across multiple topics. Use music21 for theory calculations and Etude rules for grading.
-- Enforce permissions and budgets in the host. Use provider-neutral model access. Keep assessment evidence independent and private samples local.
-- Phase 1 grades structured attempts. Photo grading follows later.
+- [Decisions 006–013](docs/DECISIONS.md) govern. Etude is a student-centered AI Music Theory Tutor for general Western music theory.
+- Phase 1 requires a single conversational Tutor Agent, real inference through a provider-neutral gateway, multiple topics and a lightweight Web Playground with notation.
+- Share music21 facts across teaching and structured grading. Etude owns rubrics, evidence isolation and answer release. Photo grading comes later.
+- Keep Egg Hunt read-only, private data local and long-term ideas deferred.
 
 ## Uncommitted work and blockers
-- Decisions 007–013 are documented. No live service enabled, dependencies installed or application code changed.
-- Topic coverage, web and notation tooling, remaining development tools and model access are open.
+- Planning documents only. No application suite or installed project dependencies yet.
+- Task 001 tooling and interval example are proposed. Check the owner's kickoff message for approval. Full topic selection, web stack, renderer, live provider and spending limits remain open for later tasks.
 
 ## Next steps
-1. Confirm topic and grading coverage and propose web and notation tooling for owner review.
-2. Select tooling and an approved real inference route with data and spending limits.
-3. Implement on a dedicated branch after approval. Verify both direct workflows and multi-turn dialogue.
+1. Read AGENTS.md and the task brief. Verify the planning base and create or resume the dedicated task branch.
+2. Resolve only outstanding Task 001 choices with the owner before setup. Implement bootstrap and the shared example.
+3. Run offline checks, review the diff and update this handoff for independent review.
