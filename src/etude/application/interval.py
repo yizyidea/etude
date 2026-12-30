@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 from enum import Enum, StrEnum
 from uuid import uuid4
 
-from etude.theory.interval import IntervalFacts, Label, Pitch, measure
+from etude.theory.interval import IntervalError, IntervalFacts, Label, Pitch, measure
 
 
 def explain(facts: IntervalFacts) -> str:
@@ -42,8 +42,15 @@ class Exercise:
     prompt: Prompt
     _facts: IntervalFacts = field(repr=False)
 
+    def _verified_facts(self) -> IntervalFacts:
+        """Verify the entire stored key against the prompt before using it."""
+        expected = measure(self.prompt.start, self.prompt.end)
+        if expected != self._facts:
+            raise IntervalError("Missing or inconsistent exercise key.")
+        return expected
+
     def worked_solution(self) -> str:
-        return explain(self._facts)
+        return explain(self._verified_facts())
 
 
 def practice(start: Pitch, end: Pitch, revision: int) -> Exercise:
@@ -114,9 +121,10 @@ def grade(item: Exercise, answer: Submission) -> Decision:
     if label is None:
         return Decision(answer, Status.REVIEW, "Clarify the interval label.")
 
-    facts = item._facts
-    if (facts.start, facts.end) != (prompt.start, prompt.end):
-        return Decision(answer, Status.REVIEW, "Key and prompt disagree.")
+    try:
+        facts = item._verified_facts()
+    except IntervalError:
+        return Decision(answer, Status.REVIEW, "Could not verify the exercise key.")
     if label == facts.label:
         return Decision(answer, Status.CORRECT, explain(facts), label)
     if label.number != facts.label.number:
