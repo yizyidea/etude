@@ -24,7 +24,6 @@ The [system architecture diagram](docs/ARCHITECTURE.md#system-architecture) show
 
 Read [HANDOFF.md](HANDOFF.md) and follow [AGENTS.md](AGENTS.md). Use a task branch. Keep private samples in ignored `data/local/` and only small synthetic or anonymized fixtures in `tests/fixtures/`. The research archive is unnecessary for setup or execution.
 
-
 ## Phase 1 development
 
 Install uv (tested with 0.14.0). From the repository root, run `uv sync --locked`
@@ -41,3 +40,18 @@ git diff --check
 ```
 
 Check relative links when editing documentation.
+
+### Interval example
+
+Use `measure` for facts and `explain` for text. This slice accepts A–G,
+single flats, naturals and single sharps in octaves 0–9. It requires a
+positive semitone span and a written number from 1 through 8.
+Unsupported inputs or calculation failures raise `IntervalError`.
+
+Keep the `Exercise` returned by `practice` on the host. Share only its
+`prompt` and offer `prompt.hint` when needed. Call `worked_solution()` on
+explicit request. Only `grade` produces a decision. Submit a matching ID
+and revision with a short label (P, M, m, A or d followed by 1–8).
+Whitespace is optional. Use `Mark.BLANK` for intentional blanks and
+`Mark.UNREADABLE` for synthetic unreadable evidence. Missing or ambiguous
+answers require review.
