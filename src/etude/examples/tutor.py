@@ -1,6 +1,7 @@
 """Synthetic, deterministic tutor demonstration. No model inference offline."""
 
 import argparse
+import os
 import re
 from dataclasses import asdict
 
@@ -16,6 +17,7 @@ from etude.providers.gateway import (
     Student,
 )
 from etude.providers.offline import MockA
+from etude.providers.openai import live_gate
 
 SCENARIOS = (
     (
@@ -89,7 +91,11 @@ def main() -> int:
     parser.add_argument("--live", action="store_true")
     args = parser.parse_args()
     if args.live:
-        parser.error("Live mode disabled until owner credit and model confirmation.")
+        failure = live_gate(bool(os.environ.get("OPENAI_API_KEY")))
+        parser.error(
+            f"{failure.value}. Live mode disabled pending owner credit confirmation. "
+            "Omit --live for the offline demo."
+        )
     print("Offline simulation")
     return demo(Gateway(MockA(simulate), "fixture_1"))
 

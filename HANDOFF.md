@@ -1,6 +1,6 @@
 # Handoff
 
-- Updated 2026-12-30 06:32 UTC by Codex (GPT-6), branch `codex/phase-1-task-002`
+- Updated 2026-12-30 06:34 UTC by Codex (GPT-6), branch `codex/phase-1-task-002`
 
 ## Goal
 Implement [Task 002](docs/tasks/002-tutor-tool-calling.md) Stage A only.
@@ -10,11 +10,11 @@ Implement [Task 002](docs/tasks/002-tutor-tool-calling.md) Stage A only.
 - Session tutor, two offline envelopes and demo pass 112 tests including baseline.
 
 ## Locked decisions
-- ADR 015. No live requests, probes, scheduled runs, keys or spending until explicit owner credit confirmation. Separate model approval and opt-in required. No fallback. CR-003 stays deferred.
+- ADR 015. No live requests, probes, scheduled runs, keys or spending until explicit owner credit confirmation. Owner selected gpt-5.4-mini-2026-03-17. Separate live opt-in required. No fallback. CR-003 stays deferred.
 
 ## Uncommitted work and blockers
-- Budget module and restart tests ready for commit (124 passing). Owner selected gpt-5.4-mini-2026-03-17. No new dependencies. No offline blocker.
+- Responses codec, live hold and network guards ready for commit. 146 tests pass. No new dependencies or offline blocker.
 
 ## Next steps
-1. Implement OpenAI adapter with simulated transport.
+1. Review host boundaries and redacted traces.
 2. Run offline checks and prepare independent review.
