@@ -32,3 +32,4 @@ Entries 001–003 are accepted. New ADRs live in [decisions/](decisions/). Recor
 - **Accepted 2026-12-30 · 011 · Real inference** — Phase 1 requires a real LLM for dialogue and tool selection, confirming ADR 006. Offline adapters support tests. Provider, spending and data permissions require separate approval.
 - **Accepted 2026-12-30 · 012 · First client** — Use a lightweight Web Playground for the conversational experience, staff notation, exercises and feedback. This supersedes the CLI-first proposal in ADR 004. No web framework or deployment selected.
 - **Accepted 2026-12-30 · 013 · Parallel delivery** — Develop tutoring and homework grading in parallel through small [shared milestones](roadmap.md#parallel-delivery). Both use the same theory core. Phase 1 supports structured responses. Photo recognition remains a later milestone under ADR 006.
+- **Accepted 2026-12-30 · 014** — [Task 001 environment and interval example](decisions/014-task-001.md).
