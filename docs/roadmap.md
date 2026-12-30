@@ -4,9 +4,11 @@
 
 [ADR 006](decisions/006-conversational-tutor.md) establishes the [system architecture](ARCHITECTURE.md#system-architecture). Students can enter through dialogue, change topics, ask follow-ups, request exercises and submit answers without switching modes. Learn, Grade and Practice also remain independently callable.
 
-### First development task
+### Development tasks
 
-[Task 001 · Bootstrap and shared theory facts](tasks/001-bootstrap-and-shared-facts.md) proposes a reproducible development environment and one offline interval example across Learn, Practice and Grade. The example verifies shared calculations and answer handling. It leaves real dialogue, notation rendering and additional topics for subsequent Phase 1 tasks.
+- **Accepted and merged.** [Task 001](tasks/001-bootstrap-and-shared-facts.md) established a locked development environment and an offline interval example across Learn, Practice and Grade. See [acceptance evidence and CR-003](reviews/task-001-acceptance.md).
+- **Next.** [Task 002](tasks/002-tutor-tool-calling.md) connects the existing interval operation to one Tutor Agent through a provider-neutral gateway. Verify real multi-turn tool selection under [ADR 015](decisions/015-task-002.md).
+- **Later in Phase 1.** Integrate the Web Playground, notation display, conversational practice and grading, and a second approved topic. Resolve CR-003 before learner-facing interval grading. The developer demo alone cannot satisfy the Phase 1 release checks.
 
 ### Parallel delivery
 
@@ -40,7 +42,7 @@ Build both tracks against the same theory operations, exercise revisions and fee
 
 ### Open before implementation or live trials
 
-Confirm the task matrix, web and notation tooling, remaining development tools and model choice. Establish data permissions and resource limits before live use. Multi-agent coordination, persistent learner profiles, RAG and vector storage are deferred.
+Confirm the specific OpenAI model and any new dependencies for Task 002. Its spending and data permissions apply only to that task. Confirm the broader task matrix, web and notation tooling before the relevant integration work. Multi-agent coordination, persistent learner profiles, RAG and vector storage are deferred.
 
 ## Proposed later milestones
 

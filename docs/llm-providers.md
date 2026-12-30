@@ -9,7 +9,7 @@ The [tutor agent and workflows](ARCHITECTURE.md) request a task and schema. Lear
 - `capabilities(modelRef) -> Capabilities` describes text, image formats and limits, multi-image support, structured output mode, schema subset and usage reporting. Populate from versioned adapter declarations and approved probes. Unknown capabilities fail closed for required features.
 - `invoke(request, deadline) -> Result[T] | Failure` takes a stage, opaque request ID, versioned prompt, ordered text and image parts with region IDs, output schema, token ceiling and privacy class. Pass image bytes only through approved transports.
 - Return validated data, finish reason and attempt metadata. Reject malformed JSON, unknown fields, invalid enums, truncated responses and inconsistent region IDs or cardinality. Apply local JSON Schema and domain checks even with native constrained decoding. Permit plain JSON only when policy explicitly allows it.
-- Each adapter maps messages, image encoding, schema support, errors, finish states and usage. Candidate adapters are OpenAI, Google Gemini, Anthropic Claude and OpenAI-compatible endpoints. Verify each endpoint independently. Local adapters implement the same contract. No candidate is enabled by this document.
+- Each adapter maps messages, image encoding, schema support, errors, finish states and usage. Candidate adapters are OpenAI, Google Gemini, Anthropic Claude and OpenAI-compatible endpoints. Verify each endpoint independently. Local adapters implement the same contract. For [Task 002](decisions/015-task-002.md), OpenAI is the only approved live provider. Its specific model is pending confirmation. Use offline adapters by default and disable fallback for this task.
 
 ## Conversational tool calling
 

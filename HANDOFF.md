@@ -1,24 +1,26 @@
 # Handoff
 
-- Updated 2026-12-30 05:47 UTC by Codex (GPT-6)
-- Branch `codex/phase-1-task-001`, initial review at `e2197a5`
+- Updated 2026-12-30 06:08 UTC by Codex (GPT-6), Architecture & Planning
+- Branch `codex/phase-1-task-002-planning` based on verified main `c56d13b59798ac466d506ece5f093894cfd30540`
 
 ## Goal
-Re-review [Task 001](docs/tasks/001-bootstrap-and-shared-facts.md) fixes for CR-001, CR-002 and CR-004.
+Start [Task 002 · Tutor tool calling](docs/tasks/002-tutor-tool-calling.md) in a new Development Session. Use the planning commit containing this handoff as the review base.
 
 ## Progress
-- CR-001/002 share a check against fresh `measure` results from the prompt. If a key is missing, inconsistent or unverifiable, comparison returns Needs Review with the original submission and solution release raises IntervalError.
-- CR-004 covers spelling and octave boundaries, unsupported spans, invalid revisions, empty text and the distinction between "blank" and Mark.BLANK.
-- Before the fix, the expanded suite reproduced failures in nine cases. After the fix, all 51 passed.
-- Offline `uv sync --locked`, README checks (pytest, Ruff, strict mypy, interval example), Ruff format check and `git diff --check` passed. The example still counted one correct attempt after solution release.
+- [Task 001 accepted](docs/reviews/task-001-acceptance.md) at `701057c`. PRs #1 and #2 merged in order. Main has the same tree as the accepted head.
+- Fresh offline locked sync on main passed 51 tests, Ruff lint and format, strict mypy, interval example and diff checks.
+- Task 002 is planned only. No paid requests were made during planning.
 
 ## Locked decisions
-- [006–014](docs/DECISIONS.md) apply. Keep music21 behind the adapter and exercise keys private.
-- CR-003 deferred to Architecture & Planning. P3, M5 and m1 still receive Incorrect under the current rubric.
+- [Decisions 006–015](docs/DECISIONS.md) govern. A single conversational Tutor Agent uses checked music21 facts. Etude owns grading, tool permissions and answer release.
+- [ADR 015](docs/decisions/015-task-002.md) approves a provider-neutral gateway, two offline adapters and OpenAI as the first live provider. Synthetic text only. Explicit live opt-in, USD 0.50 per run and USD 5.00 total for Task 002 across all sessions. No fallback or private data.
+- Web Playground, notation and additional topics remain Phase 1 goals outside Task 002.
 
 ## Uncommitted work and blockers
-- No unrelated changes or known blockers. Use `.venv/bin/uv` if uv is missing from PATH.
+- Planning documentation only. Specific model and new dependencies require owner confirmation. Offline work can proceed independently.
+- CR-003 stays separate. Resolve impossible interval label feedback before learner-facing interval grading.
 
 ## Next steps
-1. Independently review `git diff e2197a5...HEAD` and rerun the offline checks.
-2. Verify damaged keys cannot produce a verdict or release a solution. Report findings by review ID.
+1. Read AGENTS.md and the brief. Verify the planning base. Create or resume `codex/phase-1-task-002` and record the starting SHA.
+2. Build the offline gateway and host checks. Discuss adapter dependencies and real model choice with the owner before the corresponding work.
+3. Verify AC-01 through AC-13, report live spending and hand off the exact head for independent review.

@@ -8,7 +8,7 @@ Etude is an **AI Music Theory Tutor** designed primarily for students, with pare
 
 The [system architecture diagram](docs/ARCHITECTURE.md#system-architecture) shows how one conversational Tutor Agent coordinates workflows, shared tools and multiple models.
 
-**Phase 1 · Shared theory facts.** The owner approved a [conversational first release](docs/decisions/006-conversational-tutor.md) across multiple topics, with music21 for theory calculations. The [Phase 1 plan](docs/roadmap.md) pairs a lightweight Web Playground and real LLM dialogue with parallel work on teaching and structured grading. See the [long-term questions](docs/product-vision.md#long-term-questions) for deferred ideas. Start with [Task 001 · Bootstrap and shared theory facts](docs/tasks/001-bootstrap-and-shared-facts.md). Model selection remains open.
+**Phase 1 · Tutor tool calling.** The owner approved a [conversational first release](docs/decisions/006-conversational-tutor.md) across multiple topics, with music21 for theory calculations. The [Phase 1 plan](docs/roadmap.md) pairs a lightweight Web Playground and real LLM dialogue with parallel work on teaching and structured grading. See the [long-term questions](docs/product-vision.md#long-term-questions) for deferred ideas. The [Task 001 offline example](docs/reviews/task-001-acceptance.md) is merged. Next is [Task 002 · Tutor tool calling](docs/tasks/002-tutor-tool-calling.md). OpenAI is the first approved API provider for synthetic tests. The model is pending confirmation.
 
 | Question | Read |
 | --- | --- |
