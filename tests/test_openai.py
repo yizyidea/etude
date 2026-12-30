@@ -18,7 +18,7 @@ from etude.providers.gateway import (
     Reply,
     Usage,
 )
-from etude.providers.openai import MODEL, RATES, OpenAI
+from etude.providers.openai import MODEL, OpenAI
 from etude.theory.interval import Pitch, measure
 
 START = Pitch("E", 0, 4)
@@ -59,7 +59,7 @@ def setup(tmp_path):
     Ledger.initialize(path)
     ledger = Ledger(path, "synthetic")
     fake = Mock()
-    gateway = Gateway(OpenAI(fake, ledger), MODEL, estimate=RATES.estimate)
+    gateway = Gateway(OpenAI(fake, ledger), MODEL)
     return Tutor(gateway), fake, ledger
 
 
@@ -174,3 +174,64 @@ def test_default_demo(monkeypatch, capsys):
     assert example.main() == 0
     out = capsys.readouterr().out
     assert "Offline simulation" in out and out.count("measure_interval") == 2
+
+
+def test_simulated_multi_turn_transport(setup, capsys):
+    tutor, fake, ledger = setup
+
+    def action(cid, end):
+        args = {"start": asdict(Pitch("C", 0, 4)), "end": asdict(end)}
+        return wire({**CALL, "call_id": cid, "arguments": json.dumps(args)})
+
+    def say(text):
+        return wire({**TEXT, "content": [{"type": "output_text", "text": text}]})
+
+    fake.side_effect = [
+        action("one", Pitch("F", 1, 4)),
+        say("First explanation"),
+        action("two", Pitch("G", -1, 4)),
+        say("Second explanation"),
+        say("Comparison"),
+        say("Which notes?"),
+    ]
+    assert example.demo(tutor.gateway) == 0
+    payloads = [c.args[0]["input"] for c in fake.call_args_list]
+    assert len(payloads) == 6
+    assert payloads[2][0:3] == payloads[1]
+    results = [
+        json.loads(item["output"])
+        for item in payloads[4]
+        if item.get("type") == "function_call_output"
+    ]
+    assert results == [
+        asdict(measure(Pitch("C", 0, 4), p))
+        for p in (Pitch("F", 1, 4), Pitch("G", -1, 4))
+    ]
+    assert payloads[5] == [{"role": "user", "content": example.SCENARIOS[1][0]}]
+    assert ledger.balance().consumed == 6 * 675000
+    assert "Which notes?" in capsys.readouterr().out
+
+
+def test_import_and_demo_without_network():
+    import subprocess
+
+    guard = """
+import sys
+def audit(event,args):
+    # urllib3 checks local IPv6 availability during music21 import.
+    if event=="socket.__new__" or (event=="socket.bind" and args[1][0]=="::1"):
+        return
+    if event.startswith("socket."):
+        raise SystemExit(91)
+sys.addaudithook(audit)
+from etude.examples.tutor import main
+raise SystemExit(main())
+"""
+    result = subprocess.run(
+        [sys.executable, "-c", guard],
+        capture_output=True,
+        env={"PYTHONDONTWRITEBYTECODE": "1"},
+        timeout=10,
+    )
+    assert result.returncode == 0
+    assert b"Offline simulation" in result.stdout

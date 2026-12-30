@@ -184,3 +184,23 @@ def test_hint_only(route):
     assert active.history == () and not tutor.gateway.traces
     for secret in ("minor sixth", "m6", "8 semitones", exercise.prompt.item_id):
         assert secret not in repr((answer, active, tutor.gateway.traces))
+
+
+def test_preserve_verified_result_when_explanation_fails(route):
+    tutor, _ = route(action(), {"error": "refusal"})
+    assert tutor.ask("measure") is Failure.REFUSED
+    assert tutor.last_result == Result("id", measure(START, END))
+    assert tutor.history == ()
+
+
+def test_invalid_adapter_output(monkeypatch):
+    from etude.providers.gateway import Response
+
+    spy = Mock()
+    monkeypatch.setattr("etude.application.tutor.measure", spy)
+    adapter = MockA(simulate)
+    adapter.invoke = Mock(return_value=Response(Result("forged", measure(START, END))))
+    tutor = Tutor(Gateway(adapter, "fixture_1"))
+    assert tutor.ask("measure") is Failure.INVALID
+    spy.assert_not_called()
+    assert tutor.last_result is None

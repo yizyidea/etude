@@ -2,7 +2,7 @@
 
 import re
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum import StrEnum
 from hashlib import sha256
 from time import monotonic
@@ -76,10 +76,14 @@ def pitch(value: object) -> Pitch:
     return Pitch(value["letter"], value["alteration"], value["octave"])
 
 
+def valid_id(cid: object) -> bool:
+    return isinstance(cid, str) and bool(re.fullmatch(r"[A-Za-z0-9_-]{1,128}", cid))
+
+
 def parse_call(cid: object, name: object, args: object) -> Call | Failure:
     if name != OPERATION:
         return Failure.FORBIDDEN
-    if not isinstance(cid, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,128}", cid):
+    if not isinstance(cid, str) or not valid_id(cid):
         return Failure.INVALID
     if not isinstance(args, dict) or args.keys() != {"start", "end"}:
         return Failure.INVALID
@@ -112,6 +116,7 @@ class Response:
     answer: Answer
     model: str | None = None
     usage: Usage | None = None
+    estimated_usd_nano: int | None = None
 
 
 class Adapter(Protocol):
@@ -144,16 +149,21 @@ class Gateway:
         model: str,
         *,
         clock: Callable[[], float] = monotonic,
-        estimate: Callable[[Usage], int] | None = None,
     ):
         self.adapter = adapter
         self.model = model
         self.clock = clock
-        self.estimate = estimate
         self.run_id = uuid4().hex
         self.traces: list[Trace] = []
 
+    def reject_call(self, failure: Failure) -> Failure:
+        """Attach host rejection to its dispatch in this synchronous run."""
+        self.traces[-1] = replace(self.traces[-1], failure=failure)
+        return failure
+
     def invoke(self, request: Request, deadline: float) -> Answer:
+        if not request.messages:
+            return Failure.INVALID
         if not self.adapter.supports_tools(self.model):
             return Failure.UNSUPPORTED
         start = self.clock()
@@ -167,6 +177,15 @@ class Gateway:
             response = Response(Failure.ERROR)
         now = self.clock()
         answer = response.answer
+        if isinstance(answer, Call):
+            if (
+                not isinstance(answer.start, Pitch)
+                or not isinstance(answer.end, Pitch)
+                or not valid_id(answer.call_id)
+            ):
+                answer = Failure.INVALID
+        elif not isinstance(answer, (Reply, Failure)):
+            answer = Failure.INVALID
         last = request.messages[-1]
         cid = (
             answer.call_id
@@ -186,7 +205,7 @@ class Gateway:
                 sha256(cid.encode()).hexdigest() if cid else None,
                 now - start,
                 usage,
-                self.estimate(usage) if usage and self.estimate else None,
+                response.estimated_usd_nano if usage else None,
                 answer if isinstance(answer, Failure) else None,
             )
         )

@@ -2,7 +2,7 @@
 
 import json
 from collections.abc import Callable
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from time import monotonic
 
 from etude.providers.budget import BudgetError, Ledger, Rates
@@ -190,7 +190,9 @@ class OpenAI:
                     or usage.output_tokens > request.max_output
                 ):
                     return Response(Failure.BUDGET, model, usage)
-                self.ledger.settle(ticket, RATES.estimate(usage))
+                cost = RATES.estimate(usage)
+                self.ledger.settle(ticket, cost)
+                response = replace(response, estimated_usd_nano=cost)
             return response
         except BudgetError:
             return Response(Failure.BUDGET)

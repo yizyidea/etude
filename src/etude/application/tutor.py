@@ -27,6 +27,7 @@ class Tutor:
         self.gateway = gateway
         self._exercise = exercise
         self._history: tuple[Message, ...] = ()
+        self.last_result: Result | None = None
         self._ids: set[str] = set()
 
     @property
@@ -34,6 +35,7 @@ class Tutor:
         return self._history
 
     def ask(self, text: str) -> Reply | Failure:
+        self.last_result = None
         if not isinstance(text, str) or not text.strip():
             return Failure.INVALID
         if self._exercise is not None:
@@ -54,15 +56,16 @@ class Tutor:
                 isinstance(m, Call) and (m.start, m.end) == (answer.start, answer.end)
                 for m in messages[len(self._history) :]
             ):
-                return Failure.REPEAT
+                return self.gateway.reject_call(Failure.REPEAT)
             self._ids.add(answer.call_id)
             if turn:
-                return Failure.LIMIT
+                return self.gateway.reject_call(Failure.LIMIT)
             if self.gateway.clock() >= deadline:
-                return Failure.TIMEOUT
+                return self.gateway.reject_call(Failure.TIMEOUT)
             try:
                 facts = measure(answer.start, answer.end)
             except IntervalError:
-                return Failure.THEORY
-            messages = (*messages, answer, Result(answer.call_id, facts))
+                return self.gateway.reject_call(Failure.THEORY)
+            self.last_result = Result(answer.call_id, facts)
+            messages = (*messages, answer, self.last_result)
         return Failure.LIMIT
