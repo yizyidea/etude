@@ -8,7 +8,7 @@
 
 ```mermaid
 flowchart TB
-    User["Learner or teacher"] <-->|Question, follow-up or feedback| Chat["Conversational interface"]
+    User["Student, parent or teacher"] <-->|Question, follow-up or feedback| Chat["Web Playground · dialogue and staff notation"]
     Chat <--> Agent["Single Tutor Agent"]
     Agent <-->|Current topic and exercise| Context["Session context"]
     Agent <-->|Dialogue and tool requests| Gateway["Multi-LLM gateway"]
@@ -30,7 +30,7 @@ flowchart TB
     Grade --> Tools
     Tools["Shared typed tools"] --> Theory["Theory adapter · music21"]
     Tools --> Rules["Etude rubrics and validators"]
-    Tools -.-> Staff["Staff rendering · proposed"]
+    Tools --> Staff["Staff notation and text alternative"]
     Tools -.-> Photos["Photo processing · Phase 2+"]
     Host -->|Validated public result| Agent
 ```
@@ -47,6 +47,8 @@ The agent chooses **what to do next**. A tool performs one operation. A workflow
 | Ask for a specific interval or scale | Call an allowed theory tool | Return typed facts or an explicit limitation |
 | Ask for a worked explanation | Invoke Learn | Check the reasoning against verified facts and provide an accessible example |
 | Request exercises | Invoke Practice | Generate, independently solve and validate each item. Keep keys out of the public prompt |
+| Ask for help during practice | Offer a guiding hint | Keep the key hidden in hints and prompt data |
+| Explicitly request the answer | Request a checked worked solution | Resolve the item and revision, then release the explanation through the host. Do not record the reveal as a successful attempt |
 | Submit an answer | Invoke Grade | Bind the original response to the item revision and apply the approved rubric |
 | Ask for feedback and another problem | Compose Grade, Learn and Practice as needed | Use only confirmed findings. Do not infer a mistake from an uncertain reading |
 
