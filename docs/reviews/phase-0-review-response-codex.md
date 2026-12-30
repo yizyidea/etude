@@ -2,17 +2,19 @@
 
 [AGY review](phase-0-architecture-review-agy.md) at `4293bf1` · [Design baseline](https://github.com/yizyidea/etude/tree/a6e5479) · 2026-12-30
 
-**Owner decisions · 2026-12-30.** Phase 1 will cover multiple music theory topics across Learn, Grade and Practice. Use music21 as the primary runtime library for theory calculations behind an Etude interface. Etude owns the teaching and grading rules. The initial topic list, the tasks eligible for automatic grading and any live model access remain open.
+**Owner decisions · 2026-12-30.** [ADR 006](../decisions/006-conversational-tutor.md) confirms free conversation and follow-ups from the first release. One Tutor Agent chooses tools and workflows. The multi-topic scope and music21 runtime remain in effect. The initial topic matrix, concrete model and authorization for live access remain open.
 
-**Proposed delivery.** Start with structured answers and shared theory operations. Give learners broad access to explanations while expanding verified practice and automatic grading by task. A mocked image reader cannot establish whether the product reads real work reliably. Evaluate that risk in a separate authorized vision comparison.
+**Delivery.** Test real dialogue in Phase 1 alongside offline contract checks. Keep grading deterministic and independently callable. Evaluate photo recognition separately after the structured-answer release.
 
 ## Finding-by-finding response
 
 IDs and priorities refer to AGY's report. “Agree” records my assessment only. Timing below identifies when each check matters.
 
-### AGY-01 · P0 · Agree for Phase 1
+### AGY-01 · P0 · Partly agree, retain the Tutor Agent from Phase 1
 
-Expose typed Learn, Practice and Grade calls. A CLI command already supplies intent. The original design allowed direct Grade calls, but made agent routing look essential for Learn and Practice. Remove that dependency from the first slice. Keep ordinary function calls and explicit budgets. Revisit a conversational router if a benchmark of mixed requests shows a measurable benefit over explicit selection and clarification. Test that all three flows complete without a planner call.
+My earlier agreement assumed that users would explicitly select a mode. The owner now requires natural follow-ups and transitions such as “Why?” and “Give me another one” without mode selection. A conversational agent must choose when to answer, clarify, call a tool or start a workflow. Deferring that choice would leave a core release requirement untested.
+
+Keep AGY's direct typed entry points and deterministic workflow checks. Use a small allowlist with host-side validation and budgets. Defer a general dynamic registry, separate planner and multiple agents. Compare the dialogue path with direct calls on the same examples. Measure mistaken routing, unnecessary calls, lost context and latency.
 
 ### AGY-02 · P0 · Agree
 
@@ -24,7 +26,7 @@ The owner confirmed a multi-topic Phase 1. Keep the three workflows independentl
 
 | Capability | Proposed Phase 1 behavior |
 | --- | --- |
-| Learn | Accept questions across topics. Check computable claims with music21. If model access is approved, use it for flexible explanations and follow-ups. |
+| Learn | Accept questions across topics. Check computable claims with music21. Use an approved real model for explanations and contextual follow-ups. |
 | Practice | Generate exercises by skill and difficulty. Validate the key independently before presenting a checked exercise. Keep unverified drafts out of scored practice. |
 | Grade | Compare structured attempts using task-specific rubrics. Return Unsupported for uncovered tasks and Needs Review for insufficient evidence. Preserve all six outcomes. |
 
@@ -42,7 +44,7 @@ The archival wrapper reported three exceptions and one mismatch in 2,161 pitch p
 
 ### AGY-06 · P1 · Agree on incremental delivery
 
-Retain a thin ModelPort, stage-to-profile configuration, explicit capabilities, typed results and failures, local validation, redacted traces and limits. Test two different fake envelopes and model swaps without editing workflows. Verify rejection before dispatch for disallowed data, including alternate routes. No live fallback by default. The baseline YAML was illustrative. Delay file formats, probes and billing machinery. Require cost bounds and approved destinations before paid calls. Two fakes prove interface behavior only. Compare real adapters later. Keep LiteLLM and Pydantic AI unselected pending a demonstrated need and equivalent contract tests.
+Retain a thin ModelPort, stage-to-profile configuration, explicit capabilities, typed results and failures, local validation, redacted traces and limits. Test two different fake envelopes and model swaps without editing workflows. Verify rejection before dispatch for disallowed data, including alternate routes. No live fallback by default. The baseline YAML was illustrative. Delay file formats, probes and billing machinery. Require cost bounds and approved destinations before paid calls. Two fakes prove interface behavior only. Include a real model in Phase 1 dialogue evaluation. Require validated action calls, correlated public results and a safe stop on refusal. Keep LiteLLM and Pydantic AI unselected pending a demonstrated need and equivalent contract tests.
 
 ### AGY-07 · P1 · Agree for vision
 
@@ -60,7 +62,7 @@ Test that embedded instructions cannot change a rubric, trigger a tool or author
 
 ### AGY-10 · P1 · Agree on rubrics, defer rendering
 
-Version required dimensions, accepted aliases and supported conventions. For a numeric count, explicit zero can be correct for A minor and incorrect for D major. A missing numeric response is unanswered. An empty staff where no symbols are required can be ambiguous without a completion convention. Test each case. Preserve major/minor case, spelling, octave and cadence granularity. Confirm family-only and subtype questions yield different comparisons. Start with typed pitches and a readable text representation. Decide on SVG or another renderer when staff display is in scope.
+Version required dimensions, accepted aliases and supported conventions. For a numeric count, explicit zero can be correct for A minor and incorrect for D major. A missing numeric response is unanswered. An empty staff where no symbols are required can be ambiguous without a completion convention. Test each case. Preserve major/minor case, spelling, octave and cadence granularity. Confirm family-only and subtype questions yield different comparisons. Start with typed pitches and a readable text representation. Staff display is recommended for Phase 1. Keep the rendering choice open.
 
 ### AGY-11 · P2 · Partly agree
 
@@ -98,12 +100,12 @@ Read-only recount of Egg-001, without model calls, image processing or execution
 
 | Choice | Decision or recommendation | Status or timing |
 | --- | --- | --- |
-| 1. Orchestration | Direct typed calls, optional agent later | Before coding |
-| 2. First slice | Multi-topic Learn, Grade and Practice | Owner confirmed breadth. Select topics and task coverage before implementation |
-| 3. Model boundary | Thin configurable ModelPort with two offline test adapters | Before coding |
+| 1. Orchestration | One Tutor Agent chooses tools and workflows. Preserve direct calls | Owner confirmed for Phase 1 |
+| 2. First slice | Multi-topic conversational Learn, Grade and Practice | Owner confirmed breadth. Select topics and task coverage before implementation |
+| 3. Model boundary | Multi-LLM gateway, real dialogue and offline test adapters | Architecture confirmed. Choose model and authorize access separately |
 | 4. Theory | music21 behind an Etude interface, with Etude-owned rubrics | Owner confirmed music21 |
 | 5. Teaching | Direct explanations in Learn, hints first in Practice, explicit reveal. Use a versioned rubric for each supported task without an exam-board claim. Keep terminology localizable and confirm bilingual demand | Before lesson content |
 | 6. Evidence and privacy | Approve qualified research corrections separately. Keep private material local. Decide vendor terms before any external pilot | Before revising research or exporting private data |
 | 7. Tooling | Proposed Python tooling in AGY-11, with music21 in the runtime | Before setup |
 
-**Proposed exit check.** Exercise multiple topics across all three workflows. Report results by topic and task. For each supported task, check explanations against reviewed facts, validate seeded practice keys independently and test correct, incorrect and blank responses. Include cases outside the grading scope and test all six outcomes across the suite. Keep the four archival pitch cases as targeted regressions. Require no known wrong keys, leaked keys or missed contradictions in the frozen fixtures. Verify both fake adapters and offline execution with music21 installed. Measure learning transfer and vision quality separately.
+**Proposed exit check.** Exercise multiple topics across all three workflows. Report results by topic and task. For each supported task, check explanations against reviewed facts, validate seeded practice keys independently and test correct, incorrect and blank responses. Include cases outside the grading scope and test all six outcomes across the suite. Keep the four archival pitch cases as targeted regressions. Require no known wrong keys, leaked keys or missed contradictions in the frozen fixtures. Verify both fake adapters and offline workflow execution with music21 installed. Separately pass the [real multi-turn release checks](../roadmap.md#release-checks) with an approved model. Measure learning transfer and vision quality separately.

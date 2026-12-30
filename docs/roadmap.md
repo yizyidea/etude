@@ -1,24 +1,37 @@
-# Proposed delivery sequence
+# Delivery roadmap
 
-Learn, Grade and Practice are the three core capabilities of the AI Music Theory Tutor. This proposed sequence starts with Grade to exercise the shared theory engine. The order remains open.
+## Phase 1 · Conversational AI Music Theory Tutor
 
-## Tutor milestones
+[ADR 006](decisions/006-conversational-tutor.md) establishes the [system architecture](ARCHITECTURE.md#system-architecture). Students can enter through dialogue, change topics, ask follow-ups, request exercises and submit answers without switching modes. Learn, Grade and Practice also remain independently callable.
 
-- **Learn** — Answer a standalone interval question and a follow-up using verified theory facts. Check explanations and notation against the calculation, then test transfer to a new example.
-- **Practice** — Generate a requested interval exercise without prior homework. Verify its key independently, keep it hidden from the reader and route the attempt to Grade.
-- **Integration** — Start from a confirmed error, explain it, offer a related exercise and grade the retry. Verify that uncertain readings never trigger remediation.
+### Build sequence
 
-## Grading pilot and release
+1. **Session and model access.** Connect a conversational interface to one Tutor Agent through the [multi-model gateway](llm-providers.md). A terminal chat is a candidate first surface. Test with two offline adapters and evaluate the dialogue with an approved real local or cloud model.
+2. **Tool calling.** Expose a small allowlist of typed operations backed by music21. Validate calls and results on the host. Let the agent choose between direct replies, clarification, tools and workflows. Stop bounded loops safely.
+3. **Multi-topic tutoring.** Select initial topics and supported tasks explicitly. Intervals, scales, key signatures and inversions are candidates. Track explanation, exercise and grading support separately for each topic.
+4. **Close the loop.** Submit structured answers by exercise revision, explain confirmed errors and generate a fresh problem. Maintain continuity within the session. Staff display is recommended where helpful, with text alternatives. Rendering technology remains open.
 
-Each phase ends with a review of evidence before expanding scope.
+| Capability | Phase 1 contract | Evidence for acceptance |
+| --- | --- | --- |
+| Learn | Topic, learner level and follow-up context produce verified facts, explanation steps and an example | Check factual claims and examples against independent references. Test pronouns, topic changes and corrections |
+| Practice | Skill and difficulty produce an item ID, revision and public prompt. Validate the hidden expectation separately | Check solvability, skill alignment and key validity. Test for leaks through hints, tool calls and serialized results |
+| Grade | Original structured attempt, independent expectation and versioned rubric produce a decision and rationale | Test all six outcomes, unsupported tasks, ambiguous references, stale attempts and resistance to verdict overrides |
+
+### Release checks
+
+- **Offline regression.** Run each workflow directly and through scripted agent turns. Include invalid calls, repeated requests, provider timeouts, budget exhaustion and cross-session isolation. Test adapter swaps without changing business logic.
+- **Real dialogue.** Use original synthetic examples with an approved model. Run a question, follow-up, practice request, answer and explanation in one session. Switch topics and return to a prior exercise. Verify action choices, context and feedback against expected behavior. Mocks alone cannot pass this check.
+- **Evaluation.** Report results by topic and task. Track unnecessary calls, wrong actions, lost references, contradictions, key leakage, grading errors, latency and usage. Require no known wrong keys, unauthorized actions or leaked solutions in the release fixtures. Measure real learning transfer separately.
+
+### Open before implementation or live trials
+
+Confirm the task matrix, teaching and answer-release defaults, first interface, remaining tooling and model choice. Establish data permissions and resource limits before live use. Multi-agent coordination, persistent learner profiles, RAG and vector storage are deferred.
+
+## Proposed later milestones
 
 | Phase | Deliverable | Exit check |
 | --- | --- | --- |
-| 0 · Design | Research transfer, contracts and [decision shortlist](decisions/004-grading-pilot.md) | Owner confirms first scope, stack and operating boundaries |
-| 1 · Runnable offline slice | CLI accepts a synthetic worksheet image with printed note pairs and handwritten interval labels. Two fake adapters supply layout and readings. Local code crops, resolves, grades and emits an evidence-linked JSON report | Offline unit, integration and regression tests cover all six outcomes, route swaps, partial failure, duplicate slots, wrong spellings and no key leakage. This verifies plumbing only |
-| 2 · Real vision on synthetic pages | With authorization, connect two independent vision backends. Detect slots on unseen synthetic layouts without fixed page coordinates. Compare full-page context and guarded crops | Reproducible paired benchmark with measured detection, contamination, verdicts, latency and cost. Inspect every silent omission or unsupported automatic grade |
-| 3 · Teacher-assisted pilot | After privacy approval, test new private photos and multiple pages. Add correction and retake workflow. Compare direct reading with selective review | Blind teacher labels, locked thresholds, review time and unclear-reference audit. No automatic student publication |
-| 4 · Broader grading | Add directed completion, signatures, scales, chords and cross-page analysis one rubric at a time. Require independent keys or validated derivations | Each task passes its own holdout and existing regressions. Unsupported tasks stay explicit |
-| 5 · Product release | Choose a delivery surface based on pilot use. Add access controls, deletion, monitoring, rollback and cost limits. Integrate the three tutor milestones above | Verify permissions, deletion, recovery, model drift checks, teacher approval and independent solution of generated exercises before rollout |
-
-No implementation, paid calls or external deployment are part of Phase 0.
+| 2 · Vision benchmark | Compare approved vision adapters and local geometry on unseen synthetic layouts | Measure slot recall, crop quality, contamination, uncertain releases, time and cost |
+| 3 · Teacher-assisted pilot | With privacy approval, test real homework photos and review tools | Compare blind teacher labels and manual versus assisted grading time |
+| 4 · Expanded coverage | Add task types and cross-page reasoning one rubric at a time | Each task passes its own holdout and prior regressions |
+| 5 · Broader release | Select delivery surfaces and operational controls | Verify access, deletion, recovery, monitoring and rollback |

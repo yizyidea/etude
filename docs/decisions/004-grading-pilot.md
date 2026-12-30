@@ -1,6 +1,10 @@
 # ADR 004 · First grading pilot
 
-**Status: proposed, 2026-12-30.** No approval implied. The research shows promising transcription on familiar pages, incomplete crop protection and uncertain references receiving grades. Prioritize observable errors and a short path to a teacher-reviewed result.
+**Status: partially superseded on 2026-12-30.** [ADR 006](006-conversational-tutor.md) replaces the grading-first sequence and confirms music21. The remaining options below concern a future grading pilot.
+
+## Original proposal
+
+The research shows promising transcription on familiar pages, incomplete crop protection and uncertain references receiving grades. Prioritize observable errors and a short path to a teacher-reviewed result.
 
 | Decision | Recommendation and cost | Alternative and tradeoff |
 | --- | --- | --- |
@@ -19,4 +23,4 @@
 2. **Before live comparisons** choose providers, model revisions, authorized data classes, fallback destinations, per-run spend and latency ceilings. Candidates include OpenAI, Gemini, Claude and compatible endpoints. No comparative evidence currently favors a vendor.
 3. **Before private use** decide consent, access, retention, teacher rubric and release authority. Set the [evaluation gates](../evaluation.md) before inspecting holdout predictions.
 
-If accepted, build only the [first runnable slice](../roadmap.md). Revisit the stack if installation, portability or correctness tests fail.
+Use the [current roadmap](../roadmap.md) for sequencing. Revisit the stack if installation, portability or correctness tests fail.

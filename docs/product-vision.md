@@ -12,7 +12,7 @@ flowchart LR
 
 **Learn.** Ask a question without uploading homework. Explore an explanation at the learner's level, inspect a notation example and ask a follow-up. Success means the learner can apply the idea to a fresh problem.
 
-**Grade.** From one or more photos, account for each exercise and response, show what the student wrote, explain any verified error and identify what needs a clearer image or a human decision. Support varied books, handwriting and capture conditions without preset page coordinates.
+**Grade.** Phase 1 checks structured responses and explains the decision. In the later photo workflow, account for each exercise and response, show what the student wrote, explain any verified error and identify what needs a clearer image or a human decision. Support varied books, handwriting and capture conditions without preset page coordinates.
 
 **Practice.** Choose a topic and difficulty directly or start from a confirmed finding. Solve a new exercise with a checked answer key, get feedback and try again. A single wrong answer can motivate a retry without establishing a persistent misconception.
 
@@ -20,4 +20,4 @@ flowchart LR
 
 **Assumptions to test.** Teachers save time even after checking uncertain work. Students can use a spelling explanation on a fresh problem. Families can act on retake instructions. Compare teacher time with manual grading, then observe independent retries and successful recaptures. Earlier trials measured none of these outcomes.
 
-**Open questions.** Who authorizes sharing and answer disclosure? Which conventions, acceptable variants and partial credit apply? What review burden and risk of wrongly marking a correct answer are tolerable? Defer persistent profiles, general tutoring chat and automatic grade publication during the pilot.
+**Open questions.** Who authorizes sharing and answer disclosure? Which conventions, acceptable variants and partial credit apply? What review burden and risk of wrongly marking a correct answer are tolerable? Persistent profiles and automatic grade publication remain deferred. Free conversation and follow-up questions are required from [Phase 1](roadmap.md).

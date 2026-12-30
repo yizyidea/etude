@@ -2,81 +2,73 @@
 
 **Accepted scope.** Learn, Grade and Practice are peer capabilities. See the [learning loop](product-vision.md).
 
-**Proposed design.** One tutor agent coordinates multiple workflows and shared tools in a modular monolith. The boxes below describe responsibilities within the application. They do not require separate deployments. Frameworks, providers, dependencies and persistent storage remain open.
+**Accepted architecture · [ADR 006](decisions/006-conversational-tutor.md).** A single LLM Tutor Agent handles free conversation from Phase 1. It can answer, clarify, call a shared tool or compose workflows. The host controls execution. Etude owns assessment policy and uses music21 through a typed theory adapter.
 
 ## System architecture
 
 ```mermaid
 flowchart TB
-    Users["Students · Teachers · Families"] --> Entry["CLI · Future web and mobile clients"]
-    Entry --> API["Application API"]
-    subgraph Session["Application and orchestration"]
-        API --> Context["Session context and permissions"]
-        Context --> Agent["Etude Agent · intent and planning"]
-        Agent --> Learn["Learn · guided dialogue"]
-        Agent --> Grade["Grade · fixed workflow"]
-        Agent --> Practice["Practice · exercise workflow"]
-        API -->|Explicit grading request| Grade
+    User["Learner or teacher"] <-->|Question, follow-up or feedback| Chat["Conversational interface"]
+    Chat <--> Agent["Single Tutor Agent"]
+    Agent <-->|Current topic and exercise| Context["Session context"]
+    Agent <-->|Dialogue and tool requests| Gateway["Multi-LLM gateway"]
+    Gateway <--> Models["Configured local or cloud adapters"]
+    Gateway -.-> Fakes["Offline test adapters"]
+    Agent -->|Propose action| Host["Host validates permissions, arguments and limits"]
+    Direct["Explicit application calls"] --> Host
+    Host -->|One operation| Tools
+    subgraph Workflows["Deterministic workflows"]
+        Learn["Learn · checked explanation"]
+        Practice["Practice · generate and verify"]
+        Grade["Grade · compare and review"]
     end
-    Agent -->|Direct tool call| Registry
-    Learn --> Registry
-    Grade --> Registry
-    Practice --> Registry
-    subgraph Tools["Shared tools"]
-        Registry["Tool registry · validation and dispatch"]
-        Registry --> Theory["Theory engine"]
-        Registry --> Images["Image processing"]
-        Registry --> Render["Notation rendering"]
-        Registry --> Search["Knowledge retrieval"]
-        Registry --> Generate["Exercise generation"]
-        Registry --> Review["Validation and review"]
-    end
-    Agent -.-> Gateway
-    Learn -.-> Gateway
-    Grade -.-> Gateway
-    Practice -.-> Gateway
-    subgraph Models["Model access"]
-        Gateway["Unified LLM gateway · stage routing and budgets"]
-        Gateway --> Adapters["Provider adapters"]
-        Adapters --> Cloud["OpenAI · Gemini · Claude · Compatible endpoints"]
-        Adapters --> Local["Local models · Offline mocks"]
-    end
-    subgraph Data["Logical data resources"]
-        Knowledge[("Reviewed theory material")]
-        Results[("Homework evidence and revisions")]
-        History[("Optional learning history")]
-        Settings[("Versioned prompts and routes")]
-    end
-    Search --> Knowledge
-    Grade --> Results
-    Context --> History
-    Gateway --> Settings
+    Host --> Learn
+    Host --> Practice
+    Host --> Grade
+    Learn --> Tools
+    Practice --> Tools
+    Grade --> Tools
+    Tools["Shared typed tools"] --> Theory["Theory adapter · music21"]
+    Tools --> Rules["Etude rubrics and validators"]
+    Tools -.-> Staff["Staff rendering · proposed"]
+    Tools -.-> Photos["Photo processing · Phase 2+"]
+    Host -->|Validated public result| Agent
 ```
 
-Solid arrows show calls or resource access. Dashed arrows show model requests. Results return to the caller. All entry paths enforce the same permissions and budgets. A host can invoke Grade directly for a batch or CLI run without a conversational model.
+The host collects results from each call and releases only the fields permitted for that turn. Dotted links indicate test-only or proposed extensions. Direct callers can use each workflow without a chat session. The same validation and grading policy applies on both paths.
 
 ## Agent, workflows and tools
 
-The agent interprets a request, asks for missing information and selects a permitted action. A workflow owns its required steps, completion checks and failure handling. A tool performs one bounded operation. The application validates arguments and outputs against typed contracts and enforces a per-task tool allowlist, call limit and deadline.
+The agent chooses **what to do next**. A tool performs one operation. A workflow owns its required sequence, completion checks and failure handling. The host validates each requested action against the active task, session, exercise revision, arguments, data permissions, call budget and deadline. No model can execute arbitrary code, change the rubric or override a verdict.
 
-| Capability | Execution path | Output and handoff |
+| Student intent | Agent action | Enforced behavior |
 | --- | --- | --- |
-| Learn | Interpret the question and learner level, retrieve reviewed material when useful, calculate exact facts and optionally render notation. Check the explanation against those facts | Explanation, example and follow-up. Offer Practice on the same concept |
-| Grade | Inventory responses, isolate evidence, resolve expectations, compare with a rubric and review risks | Evidence-linked report. The agent may explain a released decision but cannot change it or skip review |
-| Practice | Select a topic and difficulty, generate an exercise, independently solve it and reject ambiguous or invalid items | Present the prompt separately from its key. Submit attempts to Grade using the exercise revision |
+| Ask a definition or clarify a reference | Reply directly or ask a follow-up | Resolve ambiguous references before scoring. Use a tool for exact calculations |
+| Ask for a specific interval or scale | Call an allowed theory tool | Return typed facts or an explicit limitation |
+| Ask for a worked explanation | Invoke Learn | Check the reasoning against verified facts and provide an accessible example |
+| Request exercises | Invoke Practice | Generate, independently solve and validate each item. Keep keys out of the public prompt |
+| Submit an answer | Invoke Grade | Bind the original response to the item revision and apply the approved rubric |
+| Ask for feedback and another problem | Compose Grade, Learn and Practice as needed | Use only confirmed findings. Do not infer a mistake from an uncertain reading |
 
-For example, a learner asks why C4 to F♯4 is an augmented fourth. Learn uses the theory engine to check four letter positions and six semitones. Practice can offer C4 to G♭4. Grade checks the new answer against the independently computed diminished fifth. A follow-up can then contrast the spellings.
+### A multi-turn example
+
+1. “Why is C4 to F♯4 an augmented fourth?” The agent asks Learn for a worked example. The theory tool returns four letter positions and six semitones.
+2. “Why isn't it a diminished fifth?” The agent resolves “it” from session context and compares C4–G♭4. Both spans sound the same in equal temperament, but the second spans five letter positions.
+3. “Give me another one.” Practice returns an unseen prompt and an opaque revision. The key stays inside the workflow.
+4. “Major third. Explain it if I missed it.” Grade evaluates the submitted words against the active revision. The agent uses the released decision to choose the next explanation. An ambiguous reference triggers clarification.
 
 ### Shared services and boundaries
 
-- **Model access.** A single agent can use different models for explanation, visual recognition and review. The [gateway](llm-providers.md) selects an adapter per stage. Exact calculations run locally. A single agent keeps context and budgets easier to trace than separate agents for each skill.
-- **Knowledge and context.** Keep reviewed definitions and rubrics separate from student work. Start with session context. Persistent learning profiles require a separate decision on consent, retention and correction. Only confirmed findings can inform future recommendations.
-- **Evidence isolation.** Pass each stage only the information it needs. Never send the tutoring conversation, prior feedback or hidden exercise key to the student-answer reader. Keep unresolved observations out of learner history.
-- **Delivery.** Share domain operations across all three workflows. The proposed [first grading pilot](decisions/004-grading-pilot.md) can validate tools before dialogue, retrieval infrastructure or persistent memory are introduced.
+- **Model access.** The [gateway](llm-providers.md) routes by stage and model capability. Real conversational inference is required for the first release. Test adapters support repeatable offline checks.
+- **Context.** Retain only session-scoped topic, learner preferences, permitted conversation turns and active item references. Keep exercise answer keys, raw grading evidence and unrestricted tool traces outside the conversational context. A new session starts clean.
+- **Evidence isolation.** Grade uses the submitted answer verbatim with its original reference. The agent cannot rewrite the answer or ask a solver to infer it. Resolve expectations independently. Never expose an active solution through a generic solve tool when the current exercise policy withholds it.
+- **Failure handling.** Reject unknown calls, stale revisions and malformed arguments. Stop on repeated calls, refusal, timeout or exhausted budget. Report the limitation and preserve completed work. Never invent a tool result.
 
 ## Grade workflow
 
-A host calls `grade(submission, policy, services) -> report`. A CLI comes first. A batch job, REST endpoint, web or mobile client can later use the same application boundary. The domain imports no model SDK, image library, file reader or evaluation package. The host injects image operations, theory functions, model gateway and a clock. The workflow owns completion and budgets.
+**Phase 1 · structured answers.** An explicit caller or the agent submits an item reference, revision and response. Validate the binding, freeze the observation, retrieve the independently checked expectation and compare typed values. Return one of the [six grading outcomes](grading-principles.md) and authorized feedback. A missing service response cannot count as blank work.
+
+**Phase 2 and later · photo input.** The following pipeline extends the same comparison contract with image-specific evidence. The host injects image operations, theory functions, model gateway and a clock. Grading stays callable without a UI or web framework.
 
 1. **Intake.** Give each photo an opaque ID. Validate decoding, size and orientation. Check blur, glare, skew, cut margins, page order and likely duplicate details. Record transforms before stripping metadata. Ask for a retake if critical evidence is missing. Keep unaffected pages usable.
 2. **Inventory.** Request task types, printed instructions, examples, staff groups, text blocks and candidate response slots from thumbnails. Treat image text as untrusted data. Independently compare local staff, separator and ink candidates with the plan. Flag unmatched regions, duplicate slots and uncertain page links. Preserve unknown tasks. A missing inventory blocks page completion even if no item IDs exist.

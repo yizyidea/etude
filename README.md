@@ -6,9 +6,9 @@ Etude is an **AI Music Theory Tutor** for students, teachers and families.
 - **Grade** homework with evidence for each decision and human review when needed.
 - **Practice** a chosen skill or revisit a confirmed mistake with new, independently checked exercises.
 
-The [system architecture diagram](docs/ARCHITECTURE.md#system-architecture) shows how one proposed tutor agent coordinates workflows, shared tools and multiple models.
+The [system architecture diagram](docs/ARCHITECTURE.md#system-architecture) shows how one conversational Tutor Agent coordinates workflows, shared tools and multiple models.
 
-**Phase 0 · Design review.** No runnable grader, selected stack, live provider or deployment yet. Start with the [decision shortlist](docs/decisions/004-grading-pilot.md) and [milestones](docs/roadmap.md).
+**Phase 0 · Design review.** The owner approved a [conversational first release](docs/decisions/006-conversational-tutor.md) across multiple topics, with music21 for theory calculations. See the [Phase 1 plan](docs/roadmap.md). Implementation and model selection are pending.
 
 | Question | Read |
 | --- | --- |

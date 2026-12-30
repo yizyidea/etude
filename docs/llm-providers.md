@@ -1,4 +1,6 @@
-# Multi-provider design proposal
+# Multi-LLM gateway
+
+[ADR 006](decisions/006-conversational-tutor.md) requires configurable access to multiple providers and models from Phase 1. The interface details below are proposed. The tutor needs an approved real inference path for dialogue and tool selection. Offline adapters exercise the same contract.
 
 The [tutor agent and workflows](ARCHITECTURE.md) request a task and schema. Learn can route explanations and Practice can route exercise generation independently of the grading routes shown below. A gateway resolves a route, checks capabilities and budgets, calls an adapter, validates the result and returns a typed outcome. Business logic never names an SDK, vendor model or wire format.
 
@@ -9,6 +11,12 @@ The [tutor agent and workflows](ARCHITECTURE.md) request a task and schema. Lear
 - Return validated data, finish reason and attempt metadata. Reject malformed JSON, unknown fields, invalid enums, truncated responses and inconsistent region IDs or cardinality. Apply local JSON Schema and domain checks even with native constrained decoding. Permit plain JSON only when policy explicitly allows it.
 - Each adapter maps messages, image encoding, schema support, errors, finish states and usage. Candidate adapters are OpenAI, Google Gemini, Anthropic Claude and OpenAI-compatible endpoints. Verify each endpoint independently. Local adapters implement the same contract. No candidate is enabled by this document.
 
+## Conversational tool calling
+
+Declare native tool calling or an approved structured action mode per model. Translate calls into a common request ID, action name and typed arguments. The host checks authorization, schema, turn limits and exercise revision before execution. Return a correlated, learner-safe result. Reject invalid or repeated actions without regrading an attempt. Never infer a tool call from unstructured prose.
+
+Keep private expectations out of model messages. Expose only allowed actions and public results for the current turn. Match provider and model by configuration. A model without the required action capability cannot silently replace the tutor model.
+
 ## Illustrative offline configuration
 
 ```yaml
@@ -16,6 +24,8 @@ profiles:
   reader: {adapter: mock_a, model: fixture_1}
   checker: {adapter: mock_b, model: fixture_2}
 routes:
+  tutor_dialogue: {primary: reader, fallback: []}
+  learn_explanation: {primary: checker, fallback: []}
   layout_recognition: {primary: reader, fallback: []}
   answer_recognition: {primary: reader, fallback: [checker]}
   answer_resolution: {primary: checker, fallback: []}
