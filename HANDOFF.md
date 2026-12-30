@@ -1,26 +1,24 @@
 # Handoff
 
-- Updated 2026-12-30 04:57 UTC by Codex (GPT-6), Architecture & Planning
-- Branch `codex/phase-1-planning` based on `b267656`
+- Updated 2026-12-30 05:47 UTC by Codex (GPT-6)
+- Branch `codex/phase-1-task-001`, initial review at `e2197a5`
 
 ## Goal
-Start [Phase 1 Task 001](docs/tasks/001-bootstrap-and-shared-facts.md) in a fresh Coding Session on `codex/phase-1-task-001` from this planning commit.
+Re-review [Task 001](docs/tasks/001-bootstrap-and-shared-facts.md) fixes for CR-001, CR-002 and CR-004.
 
 ## Progress
-- Task brief defines setup, a shared music21 operation, offline Learn/Practice/Grade examples, acceptance cases and review handoff.
-- Architecture & Planning coordinates decisions. Coding owns implementation and verification. Use a separate session for independent review.
+- CR-001/002 share a check against fresh `measure` results from the prompt. If a key is missing, inconsistent or unverifiable, comparison returns Needs Review with the original submission and solution release raises IntervalError.
+- CR-004 covers spelling and octave boundaries, unsupported spans, invalid revisions, empty text and the distinction between "blank" and Mark.BLANK.
+- Before the fix, the expanded suite reproduced failures in nine cases. After the fix, all 51 passed.
+- Offline `uv sync --locked`, README checks (pytest, Ruff, strict mypy, interval example), Ruff format check and `git diff --check` passed. The example still counted one correct attempt after solution release.
 
 ## Locked decisions
-- [Decisions 006–013](docs/DECISIONS.md) govern. Etude is a student-centered AI Music Theory Tutor for general Western music theory.
-- Phase 1 requires a single conversational Tutor Agent, real inference through a provider-neutral gateway, multiple topics and a lightweight Web Playground with notation.
-- Share music21 facts across teaching and structured grading. Etude owns rubrics, evidence isolation and answer release. Photo grading comes later.
-- Keep Egg Hunt read-only, private data local and long-term ideas deferred.
+- [006–014](docs/DECISIONS.md) apply. Keep music21 behind the adapter and exercise keys private.
+- CR-003 deferred to Architecture & Planning. P3, M5 and m1 still receive Incorrect under the current rubric.
 
 ## Uncommitted work and blockers
-- Planning documents only. No application suite or installed project dependencies yet.
-- Task 001 tooling and interval example are proposed. Check the owner's kickoff message for approval. Full topic selection, web stack, renderer, live provider and spending limits remain open for later tasks.
+- No unrelated changes or known blockers. Use `.venv/bin/uv` if uv is missing from PATH.
 
 ## Next steps
-1. Read AGENTS.md and the task brief. Verify the planning base and create or resume the dedicated task branch.
-2. Resolve only outstanding Task 001 choices with the owner before setup. Implement bootstrap and the shared example.
-3. Run offline checks, review the diff and update this handoff for independent review.
+1. Independently review `git diff e2197a5...HEAD` and rerun the offline checks.
+2. Verify damaged keys cannot produce a verdict or release a solution. Report findings by review ID.

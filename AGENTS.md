@@ -61,4 +61,20 @@ Keep designs minimal and aligned with this scope. Discuss significant additions 
 - Freeze observations with source regions before comparison. Resolve expectations independently. Prefer deterministic, task-specific theory rules. Preserve ambiguous, blank, illegible and unsupported outcomes per [grading principles](docs/grading-principles.md).
 - Keep evaluation labels outside inference and grading. Report coverage and uncertain-reference decisions alongside accuracy. Treat research scores as historical observations only.
 - Record significant proposals in `docs/decisions/` and link them from [the register](docs/DECISIONS.md). Only mark decisions accepted after explicit agreement. Do not enable paid services or deploy externally without approval.
-- Phase 0 has no application test suite. Check documentation links and run `git diff --check`. Document offline setup, test and lint commands here and in README when configured.
+
+## Phase 1 development
+
+Install uv (tested with 0.14.0). From the repository root, run `uv sync --locked`
+to provision Python 3.12 and install the locked dependencies in `.venv`.
+Initial setup may download Python and packages. Run these checks offline
+after setup. The example uses synthetic inputs and needs no credentials.
+
+```sh
+uv run --offline --frozen pytest -q
+uv run --offline --frozen ruff check .
+uv run --offline --frozen mypy src/etude
+uv run --offline --frozen python -m etude.examples.interval
+git diff --check
+```
+
+Check relative links when editing documentation.

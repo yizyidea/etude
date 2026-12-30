@@ -8,7 +8,7 @@ Etude is an **AI Music Theory Tutor** designed primarily for students, with pare
 
 The [system architecture diagram](docs/ARCHITECTURE.md#system-architecture) shows how one conversational Tutor Agent coordinates workflows, shared tools and multiple models.
 
-**Phase 1 · Implementation planning.** The owner approved a [conversational first release](docs/decisions/006-conversational-tutor.md) across multiple topics, with music21 for theory calculations. The [Phase 1 plan](docs/roadmap.md) pairs a lightweight Web Playground and real LLM dialogue with parallel work on teaching and structured grading. See the [long-term questions](docs/product-vision.md#long-term-questions) for deferred ideas. Start with [Task 001 · Bootstrap and shared theory facts](docs/tasks/001-bootstrap-and-shared-facts.md). Implementation and model selection are pending.
+**Phase 1 · Shared theory facts.** The owner approved a [conversational first release](docs/decisions/006-conversational-tutor.md) across multiple topics, with music21 for theory calculations. The [Phase 1 plan](docs/roadmap.md) pairs a lightweight Web Playground and real LLM dialogue with parallel work on teaching and structured grading. See the [long-term questions](docs/product-vision.md#long-term-questions) for deferred ideas. Start with [Task 001 · Bootstrap and shared theory facts](docs/tasks/001-bootstrap-and-shared-facts.md). Model selection remains open.
 
 | Question | Read |
 | --- | --- |
@@ -24,4 +24,34 @@ The [system architecture diagram](docs/ARCHITECTURE.md#system-architecture) show
 
 Read [HANDOFF.md](HANDOFF.md) and follow [AGENTS.md](AGENTS.md). Use a task branch. Keep private samples in ignored `data/local/` and only small synthetic or anonymized fixtures in `tests/fixtures/`. The research archive is unnecessary for setup or execution.
 
-For documentation changes run `git diff --check` and check relative links, including new files. Add offline setup, test and lint commands here and in AGENTS.md when tooling is approved.
+## Phase 1 development
+
+Install uv (tested with 0.14.0). From the repository root, run `uv sync --locked`
+to provision Python 3.12 and install the locked dependencies in `.venv`.
+Initial setup may download Python and packages. Run these checks offline
+after setup. The example uses synthetic inputs and needs no credentials.
+
+```sh
+uv run --offline --frozen pytest -q
+uv run --offline --frozen ruff check .
+uv run --offline --frozen mypy src/etude
+uv run --offline --frozen python -m etude.examples.interval
+git diff --check
+```
+
+Check relative links when editing documentation.
+
+### Interval example
+
+Use `measure` for facts and `explain` for text. This slice accepts A–G,
+single flats, naturals and single sharps in octaves 0–9. It requires a
+positive semitone span and a written number from 1 through 8.
+Unsupported inputs or calculation failures raise `IntervalError`.
+
+Keep the `Exercise` returned by `practice` on the host. Share only its
+`prompt` and offer `prompt.hint` when needed. Call `worked_solution()` on
+explicit request. Only `grade` produces a decision. Submit a matching ID
+and revision with a short label (P, M, m, A or d followed by 1–8).
+Whitespace is optional. Use `Mark.BLANK` for intentional blanks and
+`Mark.UNREADABLE` for synthetic unreadable evidence. Missing or ambiguous
+answers require review.
