@@ -1,34 +1,24 @@
 # Handoff
 
-> **Overwrite-only snapshot (strictly <= 100 lines).** Do NOT append history logs. Code history lives in `git log`; permanent decisions live in `docs/DECISIONS.md`.
+- Updated 2026-12-30 03:50 UTC by Codex (GPT-6)
+- Branch `codex/phase-0-planning`
 
-- **Updated:** 2026-12-28
-- **By:** Antigravity (initial scaffold)
-- **Branch:** `main` (uncommitted initial scaffold)
-
-## Current goal
-
-Set up the local `etude` repository for multi-agent development (Antigravity, ChatGPT/Codex Cloud, Claude Code, Gemini CLI) and align on the first technical milestone.
+## Goal
+Review the proposed tutor architecture and first runnable slice.
 
 ## Progress
-
-- Created initial multi-agent project skeleton (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `HANDOFF.md`, `README.md`, `docs/`, `src/`, `tests/fixtures/`, `data/local/`).
-- Configured `.gitignore` to keep `.env`, dependencies, build artifacts, and `data/local/*` out of Git.
-- Initialized local Git repository on `main` (no remote yet, no initial commit yet).
+- Read Egg-001 research and recounted 009 records offline. Agreement was 207/208 verifiable automatic grades. Nine of eleven ambiguous references received grades.
+- Added the system diagram in docs/ARCHITECTURE.md and learning loop in docs/product-vision.md. Single agent, multiple workflows and shared tools remain proposed.
+- Documentation checks only. No application suite, dependencies, live calls or deployment.
 
 ## Locked decisions
+- Etude remains independent. Egg Hunt is read-only. Keep private data local.
+- Etude is an AI Music Theory Tutor with three core capabilities — Learn, Grade and Practice (decision 005). Exercise generation belongs to Practice.
 
-- Local project/repo name is `etude` (public product name TBD).
-- Core v0 scope: **learn music theory**, **grade homework**, **generate new practice questions from homework**.
-- `egg-hunt` remains a separate idea/discovery archive; do not mix exploration code or real student images into this repo.
-
-## Uncommitted files / blockers
-
-- Initial scaffold files have not been committed or pushed to a private GitHub remote yet.
-- Tech stack, LLM provider, and test commands are not yet selected.
+## Uncommitted work and blockers
+- Phase 0 documentation is included in this branch. No outstanding documentation edits.
+- Implementation awaits owner approval. No stack, provider, price ceiling or private pilot approved.
 
 ## Next steps
-
-1. Make the initial commit on `main` and push to a private GitHub repository (if sharing with Codex Cloud / other machines).
-2. Decide v0 tech stack and first vertical slice (e.g., interval/theory learning, homework grading, or practice generation).
-3. Add standard offline `setup`, `test`, and `lint` commands to `README.md` and `AGENTS.md`.
+1. Confirm the orchestration design and first milestone with the owner. ADR 004 proposes a grading pilot.
+2. After approval, build the offline CLI slice and add reproducible setup, test and lint commands.

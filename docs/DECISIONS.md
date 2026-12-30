@@ -16,3 +16,11 @@ Permanent product and technical decisions live here (newest at the bottom or top
 
 - **Decision:** Use `AGENTS.md` for lasting rules, `HANDOFF.md` for overwrite-only state (<= 100 lines), and thin pointer files (`CLAUDE.md`, `GEMINI.md`, `.agents/rules/`) for tool discovery.
 - **Reason:** Allows Antigravity, OpenAI Codex / ChatGPT Cloud, Claude Code, and Gemini CLI to share one repository without diverging rules or bloating context.
+
+## Status and new records
+
+Entries 001–003 are accepted. New ADRs live in [decisions/](decisions/). Record status, context, alternatives, consequences and approval date. Supersede a prior choice explicitly and preserve its rationale.
+
+- **Required by the Phase 0 brief** — Support multiple providers and models from the first slice. Preserve original observations, independent expectations and six grading outcomes. Keep evaluation truth outside grading and the engine independent of delivery frameworks. No personal CLI login dependency.
+- **Proposed** — [004 · Grading pilot choices](decisions/004-grading-pilot.md). Each row can be decided independently. Record partial approvals separately before implementation.
+- **Accepted 2026-12-30 · 005 · AI Music Theory Tutor** — The owner confirmed Learn, Grade and Practice as the three core capabilities. Exercise generation belongs to Practice. The [product vision](product-vision.md) defines how learners move between them. The [single-agent design](ARCHITECTURE.md) and delivery order remain proposals.

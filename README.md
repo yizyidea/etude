@@ -1,45 +1,27 @@
 # Etude
 
-Local-first project for **learning music theory**, **grading homework**, and **generating targeted practice questions from homework**.
+Etude is an **AI Music Theory Tutor** for students, teachers and families.
 
-- **Scope (v0):** Learn music theory · Grade homework · Generate new practice items from homework.
-- **Naming note:** `Etude` is the internal project/repository name. The public product name can be decided later.
-- **Collaboration model:** Designed to be shared across multiple AI coding agents (e.g., Antigravity, OpenAI Codex / ChatGPT Cloud, Claude Code, Gemini CLI) with this Git repository as the single source of truth.
+- **Learn** music theory through explanations, notation examples and follow-up questions.
+- **Grade** homework with evidence for each decision and human review when needed.
+- **Practice** a chosen skill or revisit a confirmed mistake with new, independently checked exercises.
 
-## Key files
+The [system architecture diagram](docs/ARCHITECTURE.md#system-architecture) shows how one proposed tutor agent coordinates workflows, shared tools and multiple models.
 
-| File | Purpose |
+**Phase 0 · Design review.** No runnable grader, selected stack, live provider or deployment yet. Start with the [decision shortlist](docs/decisions/004-grading-pilot.md) and [milestones](docs/roadmap.md).
+
+| Question | Read |
 | --- | --- |
-| [`AGENTS.md`](AGENTS.md) | Primary instructions for all AI agents (single source of truth) |
-| [`HANDOFF.md`](HANDOFF.md) | Short overwrite-only snapshot for cross-agent handoffs (<= 100 lines) |
-| [`CLAUDE.md`](CLAUDE.md) | Thin pointer to `AGENTS.md` and `HANDOFF.md` for Claude Code |
-| [`GEMINI.md`](GEMINI.md) | Thin pointer to `AGENTS.md` and `HANDOFF.md` for Gemini CLI |
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Provisional architecture and local-vs-cloud boundaries |
-| [`docs/DECISIONS.md`](docs/DECISIONS.md) | Recorded product and technical decisions (ADR-style log) |
+| Who uses this and what counts as success? | [Product vision](docs/product-vision.md) |
+| What did the research actually establish? | [Evidence and limitations](docs/research-summary.md) |
+| Where do stages and data belong? | [Architecture and proposed tree](docs/ARCHITECTURE.md) |
+| When may the system grade? | [Grading principles](docs/grading-principles.md) |
+| How do we change models? | [Provider contracts](docs/llm-providers.md) |
+| How will we compare runs? | [Evaluation protocol](docs/evaluation.md) |
+| What has been approved? | [Decision register](docs/DECISIONS.md) |
 
-## Repository layout
+## Contributing
 
-```text
-etude/
-├── AGENTS.md           # Single source of truth for agent rules
-├── HANDOFF.md          # Current state snapshot (overwrite, <= 100 lines)
-├── CLAUDE.md           # Pointer for Claude Code
-├── GEMINI.md           # Pointer for Gemini CLI
-├── docs/
-│   ├── ARCHITECTURE.md
-│   └── DECISIONS.md
-├── src/                # Application code (language/stack TBD)
-├── tests/
-│   └── fixtures/       # Small anonymized/synthetic test fixtures (safe for Cloud)
-└── data/
-    └── local/          # Git-ignored local-only files (real worksheets, private data)
-```
+Read [HANDOFF.md](HANDOFF.md) and follow [AGENTS.md](AGENTS.md). Use a task branch. Keep private samples in ignored `data/local/` and only small synthetic or anonymized fixtures in `tests/fixtures/`. The research archive is unnecessary for setup or execution.
 
-## Setup & verification
-
-Tech stack is not yet selected. Once chosen, add standard `setup`, `test`, and `lint` commands here and in `AGENTS.md`. Core tests should run offline using `tests/fixtures/` without private images or paid API keys.
-
-## Git workflow
-
-- Keep `main` clean. Do work on short-lived branches such as `codex/<topic>`, `agy/<topic>`, or `claude/<topic>` and merge via PR.
-- Before ending a session or switching tools/models, update `HANDOFF.md` (overwrite, keep under 100 lines).
+For documentation changes run `git diff --check` and check relative links, including new files. Add offline setup, test and lint commands here and in AGENTS.md when tooling is approved.

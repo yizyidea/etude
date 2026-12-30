@@ -6,10 +6,12 @@ Tool-specific entry files (`CLAUDE.md`, `GEMINI.md`, `.agents/rules/`) must only
 
 ## Project scope
 
-Etude currently focuses on three core capabilities:
-1. **Learn** music theory concepts.
-2. **Grade** music theory homework.
-3. **Generate** new practice questions based on homework and mistakes.
+Etude is an **AI Music Theory Tutor** with three core capabilities.
+1. **Learn** through explanations, examples and follow-up questions.
+2. **Grade** music theory homework with evidence and review.
+3. **Practice** with checked exercises based on a chosen topic, homework or confirmed mistakes.
+
+Keep all three independently accessible. The proposed grading pilot is one delivery milestone. See [system architecture](docs/ARCHITECTURE.md) for the agent, workflows and shared tools.
 
 Keep designs minimal and aligned with this scope. Discuss significant additions with the user first.
 
@@ -50,3 +52,13 @@ Keep designs minimal and aligned with this scope. Discuss significant additions 
 - Discuss significant technical choices (tech stack, frameworks, LLM providers, storage schema, paid APIs, new dependencies) with the user before implementing. Present options, tradeoffs, and a recommendation.
 - Separate facts/observations from assumptions and proposals.
 - Before finishing work: review changed files, run relevant offline checks/tests (once configured), note any failures or limitations honestly, and update `HANDOFF.md`.
+
+## Grading project rules
+
+- Communicate with the project owner in Chinese. Write code, comments and engineering documentation in English.
+- Read [research findings](docs/research-summary.md) before extending grading. Egg Hunt is read-only. Reimplement supported findings without importing experiment code, paths, environments or worksheet templates.
+- Keep grading callable without a UI or web server. Route model work through provider-neutral contracts from the first slice. Never depend on Codex CLI or a personal subscription for runtime.
+- Freeze observations with source regions before comparison. Resolve expectations independently. Prefer deterministic, task-specific theory rules. Preserve ambiguous, blank, illegible and unsupported outcomes per [grading principles](docs/grading-principles.md).
+- Keep evaluation labels outside inference and grading. Report coverage and uncertain-reference decisions alongside accuracy. Treat research scores as historical observations only.
+- Record significant proposals in `docs/decisions/` and link them from [the register](docs/DECISIONS.md). Only mark decisions accepted after explicit agreement. Do not enable paid services or deploy externally without approval.
+- Phase 0 has no application test suite. Check documentation links and run `git diff --check`. Document offline setup, test and lint commands here and in README when configured.
