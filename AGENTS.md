@@ -67,13 +67,15 @@ Keep designs minimal and aligned with this scope. Discuss significant additions 
 Install uv (tested with 0.14.0). From the repository root, run `uv sync --locked`
 to provision Python 3.12 and install the locked dependencies in `.venv`.
 Initial setup may download Python and packages. Run these checks offline
-after setup. The example uses synthetic inputs and needs no credentials.
+after setup. Both examples use synthetic inputs and need no credentials.
 
 ```sh
 uv run --offline --frozen pytest -q
 uv run --offline --frozen ruff check .
-uv run --offline --frozen mypy src/etude
+uv run --offline --frozen ruff format --check .
+uv run --offline --frozen mypy --strict src/etude
 uv run --offline --frozen python -m etude.examples.interval
+uv run --offline --frozen python -m etude.examples.tutor
 git diff --check
 ```
 
